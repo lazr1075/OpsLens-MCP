@@ -1,0 +1,6 @@
+include preview.cmd README.md LICENSE SECURITY.md CONTRIBUTING.md
+recursive-include docs *.md *.png *.gif *.json
+recursive-include skills *.md *.yaml
+recursive-include examples *.json *.toml *.yml
+recursive-include scripts *.py
+recursive-include tests *.py
