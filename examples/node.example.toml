@@ -1,0 +1,25 @@
+# Copy to node.local.toml outside the repository. Local paths resolve from this file.
+[ssh]
+alias = "training"
+host = "node.example.invalid"
+port = 22
+username = "diagnostics"
+known_hosts = "~/.ssh/known_hosts"
+client_key = "~/.ssh/diagnostics_ed25519"
+
+# All optional. Use actual names and absolute Linux paths without symlinks.
+[app]
+# unit = "backend.service"
+# container = "backend-1"
+# service = "stack_backend"  # Swarm service, manager only
+# env_file = "/opt/example/backend.env"
+# keys = ["SERVER_ADDRESS"]
+# log_file = "/var/log/example/backend.log"
+# update_log = "/var/log/example/update-cron.log"
+# incident uses explicit plain-text files. Choose dates that cover the outage.
+# history_files = ["/var/log/example/day-1.log", "/var/log/example/day-2.log"]
+# install_log = "/var/log/example/install.log"
+# yaml_file = "/opt/example/client.yml"
+# template_file = "/opt/example/install.sh"
+# directory = "/opt/example/data"  # du recursively visits this tree
+# sysstat = true

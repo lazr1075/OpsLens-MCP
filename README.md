@@ -1,10 +1,31 @@
 # OpsLens MCP
 
-**让 AI 排查故障，让每一步都有迹可循。**
+**从 Linux 网卡到交换机端口，跟着证据查故障。**
 
-OpsLens MCP 通过 SSH 只读排查一台 Linux 服务器。你能查看检查清单、批准或拒绝请求，必要时断开连接。
+OpsLens MCP 是面向 WorkBuddy、Codex 和 DeepSeek Harness 的只读 SSH 诊断服务。操作者选择一台设备，AI 按需取证，控制台展示每批检查，支持审批、暂停、断开和急停。修复由人确认和执行。
 
-适用于 WorkBuddy、Codex 和 DeepSeek Harness。11 个只读诊断工具，支持 Docker / Swarm 配置比对、故障回溯与本机回放。助手根据证据提出修复建议，MCP 不执行修复。
+**v0.6.0 新增交换机模式（实验性）** · 锐捷 RGOS / 华三 Comware / 华为 VRP / 思科 IOS 系列。四种配置已在本机模拟设备上验证，尚未做真机兼容性认证。Linux 仍提供 11 项诊断，切到交换机后提供 10 项。启用回放时另有 1 个本地工具。没有新增运行时依赖。
+
+[快速安装](#安装与接入) · [交换机配置与支持范围](docs/switch.md) · [三平台接入](docs/clients.md) · [权限边界](SECURITY.md)
+
+## 服务器偶尔掉线，怎么判断是不是链路问题？
+
+> 检查已登记的 8 号口，看看 CRC 还在增长吗？有闪断记录吗？光功率是否超过设备阈值？告诉我先核对什么、怎么修、如何验证。
+
+![交换机诊断演示，从概览、审批到端口快照和上一台 Linux 设备的摘要](docs/switch.gif)
+
+图中为合成数据，采样等待已缩短。10 秒内新增 58 个 CRC 错误，接收功率 −23.6 dBm，低于设备报告的 −20 dBm 下限。优先核对对端发光和链路损耗。仅凭这些指标还无法锁定哪一个部件损坏。
+
+在源码根目录用 Python 3.11+ 即可离线体验，无需密钥或安装依赖。
+
+```bash
+python -m opslens_mcp demo incident --switch h3c --sample-seconds 10
+python -m opslens_mcp preview --switch h3c
+```
+
+`preview` 输出本机私有地址，手动在本机打开，按 Ctrl+C 结束。真实排障请使用[交换机接入教程](docs/switch.md)。同一故障可选用 `--case`，先停止 Linux 连接器再切到交换机，保留少量链路指标供对照。
+
+## Linux 诊断与版本对比
 
 [使用动图](#部署后怎么用) · [离线演示](#离线演示) · [客户端接入](docs/clients.md) · [工具清单](docs/tools.md) · [权限边界](SECURITY.md) · [对比方法](docs/comparison.md)
 
@@ -105,6 +126,8 @@ python3 -m venv .venv
 
 ## 连接自己的主机
 
+交换机请看[独立配置](docs/switch.md)。以下步骤适用于 Linux。
+
 1. 将 [node.example.toml](examples/node.example.toml) 复制到仓库外的私有目录，按[配置说明](docs/setup.md)填写 SSH 主机、专用私钥、核实过的 `known_hosts` 和按需启用的应用映射。
 2. 远端需有 `/usr/bin/python3` 3.8+ 及相应系统工具。采集器经 SSH 在内存中运行，无需远端安装 Python 包。单机 Swarm 比对要求当前主机同时可见服务和目标容器。
 3. 在已激活的虚拟环境执行 `opslens check overview --config ../node.local.toml`。核实 `mode=ssh` 和目标别名。随后把配置生成命令中的 `--demo` 换成 `--config ../node.local.toml`，重新接入客户端。
@@ -119,6 +142,6 @@ python3 -m venv .venv
 | 连接失败、端口不符 | `network`、`logs`，若有配置矛盾先用 `config_compare` |
 | 历史故障已恢复 | `incident`，结合 `changes` 核对变更和覆盖时段 |
 
-需要全文检索、硬件盘点或 PCP 归档查询时，请先看[覆盖范围与取舍](docs/comparison.md)。当前版本面向 Linux 单机排障，不支持交换机 CLI、自动修复或多机编排。
+需要全文检索、硬件盘点或 PCP 归档查询时，请先看[覆盖范围与取舍](docs/comparison.md)。当前每次只连接一台设备，不执行修复或多机编排。
 
-[更新计划](docs/roadmap.md) · [0.5.0 验证记录](docs/validation-05.md) · [测试与贡献](CONTRIBUTING.md) · [MIT 许可](LICENSE)
+[更新计划](docs/roadmap.md) · [0.6.0 验证记录](docs/validation-06.md) · [测试与贡献](CONTRIBUTING.md) · [MIT 许可](LICENSE)

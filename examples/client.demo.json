@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opslens-mcp": {
+      "command": "opslens",
+      "args": ["serve", "--demo"]
+    }
+  }
+}

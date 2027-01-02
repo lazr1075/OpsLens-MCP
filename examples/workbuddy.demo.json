@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "opslens-mcp": {
+      "type": "stdio",
+      "command": "C:/private/opslens-mcp/.venv/Scripts/python.exe",
+      "args": [
+        "-I",
+        "-X",
+        "utf8",
+        "-m",
+        "opslens_mcp",
+        "serve",
+        "--demo",
+        "--workbuddy",
+        "--panel",
+        "C:/private/console.html",
+        "--audit",
+        "C:/private/demo.jsonl"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+- insert:
+    - id: mcp-server-opslens-mcp
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: opslens-mcp
+        transport: stdio
+        command: C:/private/opslens-mcp/.venv/Scripts/python.exe
+        args: ["-I", "-X", "utf8", "-m", "opslens_mcp", "serve", "--demo", "--panel", "C:/private/deepseek.html", "--client", "deepseek", "--audit", "C:/private/deepseek.jsonl"]
+        toolCallTimeoutMs: 120000

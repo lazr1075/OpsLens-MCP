@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpsLens MCP 现场诊断"
+  short_description: "排查 Linux 与交换机端口故障，给出证据、修复建议和复测方法"
+  default_prompt: "使用 $opslens-diagnostics 排查业务连接异常，给出证据、修复建议及验证方法。"

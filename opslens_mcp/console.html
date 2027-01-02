@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpsLens MCP · 诊断控制台</title>
+<style nonce="__NONCE__">/*__STYLE__*/</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <div class="brand row"><span class="mark" data-i="lens"></span>OpsLens MCP</div>
+  <span class="divider"></span><span class="subtitle">诊断控制台</span>
+  <div class="grow"></div>
+  <div id="link" class="row" role="status"><i class="dot"></i><span>连接中</span></div>
+  <span class="divider"></span>
+  <button class="btn" id="example" data-i="play" hidden>运行示例</button>
+  <button class="icon-btn" id="theme" title="切换深色模式" aria-label="切换深色模式"></button>
+</nav></header>
+<main class="wrap">
+  <section class="host" aria-label="节点与安全控制">
+    <svg class="trace" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="pulse">
+          <stop stop-color="#1ab9ad" stop-opacity="0"/>
+          <stop offset=".4" stop-color="#46e0c4" stop-opacity=".63"/>
+          <stop offset=".53" stop-color="#84ffdd"/><stop offset="1" stop-color="#48e6cc" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="halo"><stop stop-color="#5decc0" stop-opacity=".21"/><stop offset="1" stop-color="#5decc0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="250" cy="55" rx="230" ry="61" fill="url(#halo)"/>
+      <g stroke="url(#pulse)" fill="none" stroke-linejoin="round">
+        <path d="M0 58H90l9 -8 6 16 10 -29 9 21h37l7 -10 6 10h17l10 -17 11 36 13 -60 15 69 10 -35 7 7h54l8 -9 9 17 12 -41 11 45 8 -12h141" opacity=".32"/>
+        <path d="M0 57h120l7 -7 7 19 10 -39 9 27h46l8 -9 8 9h17l7 -16 10 39 13 -66 14 72 10 -45 8 16h64l9 -13 10 22 8 -9h115" stroke-width="1.6"/>
+      </g>
+      <circle cx="314" cy="57" r="8" fill="#72ffde" opacity=".16"/><circle cx="314" cy="57" r="3.2" fill="#93ffe4"/>
+    </svg>
+    <div class="square server" data-i="server"></div>
+    <div class="identity">
+      <div class="row name"><h1 id="node">诊断会话</h1><span id="state">连接中</span></div>
+      <div class="node-meta"><span class="mono" id="target"></span><span class="divider"></span><span id="ssh">尚未连接</span></div>
+    </div>
+    <div class="row actions" id="viewerActions" hidden>
+      <span class="slot" data-i="lock">只读回放</span>
+      <button id="manage" class="btn" data-i="shield" title="手动选择本机生成的控制台 HTML 文件">启用管控</button>
+      <input type="file" id="launcher" accept=".html" hidden>
+    </div>
+    <div class="row actions" id="operatorActions" hidden>
+      <button id="pause" class="btn" disabled data-i="pause">暂停</button>
+      <button id="cut" class="btn" disabled data-i="cut">断开 SSH</button>
+      <button id="stop" class="btn danger" disabled data-i="stop">紧急停止</button>
+      <button id="unlock" class="btn" hidden data-i="unlock">人工解锁</button>
+    </div>
+  </section>
+  <section class="bar" aria-label="会话设置">
+    <span id="readonly" class="slot" data-i="shield" title="仅限只读"><span>只读模式</span></span><span class="divider"></span>
+    <label class="slot"><span class="dim">审批<span class="wide">方式</span></span><span class="picker slot" data-i="down">
+      <select id="policy" disabled><option value="auto">常规自动放行</option><option value="confirm">逐批确认</option></select>
+    </span></label>
+    <span class="divider"></span><div class="slot dim" id="auditSlot" data-i="book"><span id="audit">仅会话记录</span></div>
+    <div class="grow"></div>
+    <button id="timer" class="btn" data-i="timer" title="从发出问题到回答结束，手动计时" disabled>开始计时</button>
+  </section>
+  <div id="timing" class="row" hidden><b id="watch" class="mono"></b><span id="totals"></span><span class="small">含排队与审批，重叠请求分别计时。</span></div>
+  <p id="problem" role="alert"></p>
+  <section id="notice" class="notice" hidden>
+    <div role="status"><strong id="headline"></strong><p id="hint"></p></div>
+    <button id="pending" class="btn" hidden>查看待审批请求</button>
+    <div class="row" id="approvals" hidden>
+      <button id="deny" class="btn">拒绝</button><button id="approve" class="btn primary">仅批准这一次</button>
+    </div>
+  </section>
+  <div class="grid" id="grid">
+    <section class="side card" aria-label="诊断记录">
+      <div class="tabs">
+        <button class="tab sel" id="current" data-i="activity">实时诊断<span id="count" class="num">0</span></button>
+        <button class="tab" id="past" data-i="history">历史回放<span id="historyCount" class="num" hidden></span></button>
+      </div>
+      <div class="row searchrow">
+        <label class="search grow row" data-i="search">
+          <input type="search" id="filter" placeholder="搜索工具、命令或状态" aria-label="搜索诊断记录" autocomplete="off"><kbd>/</kbd>
+        </label>
+        <button id="attention" class="icon-btn" aria-pressed="false" aria-label="仅显示需关注项" title="仅显示需关注项" data-i="filter"></button>
+      </div>
+      <div id="list"></div>
+      <div class="footnote row"><span class="grow" id="summary"></span><span id="flagged"></span></div>
+    </section>
+    <section class="card detail" id="detailCard" aria-label="检查详情">
+      <button class="flat btn" id="mobileBack" data-i="left">返回记录</button>
+      <div id="detail"></div>
+    </section>
+  </div>
+  <footer><span class="slot" data-i="lock">仅本机访问</span><span>·</span><span>仅管控当前 MCP 实例</span><span id="version"></span></footer>
+</main>
+<dialog id="verify"><h2>解除紧急锁定？</h2>
+  <p>解锁后仍会暂停。确认目标主机无误后，点击“恢复”才允许新检查。</p>
+  <div class="row"><button class="btn" id="back">取消</button><button class="btn primary" id="yes">解锁并保持暂停</button></div>
+</dialog>
+<script nonce="__NONCE__">/*__SCRIPT__*/</script>
+</body>
+</html>

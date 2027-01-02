@@ -1,0 +1,5 @@
+[mcp_servers.opslens-mcp]
+command = "C:/private/opslens-mcp/.venv/Scripts/python.exe"
+args = ["-I", "-X", "utf8", "-m", "opslens_mcp", "serve", "--demo", "--panel", "C:/private/codex.html", "--client", "codex", "--audit", "C:/private/codex.jsonl"]
+startup_timeout_sec = 20
+tool_timeout_sec = 120

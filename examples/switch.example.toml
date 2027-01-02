@@ -1,0 +1,13 @@
+# Copy outside the repository. Replace the documentation address and paths.
+[device]
+type = "switch"
+vendor = "h3c"
+ports = ["GigabitEthernet 1/0/8"]
+
+[ssh]
+alias = "access-01"
+host = "192.0.2.20"
+port = 22
+username = "ops"
+known_hosts = "~/.ssh/known_hosts"
+client_key = "~/.ssh/diagnostics_ed25519"

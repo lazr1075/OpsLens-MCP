@@ -1,0 +1,107 @@
+{
+  "legacy_fixed": {
+    "count": 23,
+    "full_tools_bytes": 24695,
+    "name_description_input_bytes": 14235,
+    "names": [
+      "get_cpu_information",
+      "get_disk_usage",
+      "get_hardware_information",
+      "get_journal_logs",
+      "get_listening_ports",
+      "get_memory_information",
+      "get_network_connections",
+      "get_network_interfaces",
+      "get_process_info",
+      "get_service_logs",
+      "get_service_status",
+      "get_system_information",
+      "list_block_devices",
+      "list_directories",
+      "list_files",
+      "list_processes",
+      "list_services",
+      "pcp_guide",
+      "pcp_list_metrics",
+      "pcp_performance_summary",
+      "pcp_query_metrics",
+      "read_file",
+      "read_log_file"
+    ]
+  },
+  "diagnostics": {
+    "count": 11,
+    "full_tools_bytes": 4445,
+    "name_description_input_bytes": 2823,
+    "names": [
+      "changes",
+      "config_compare",
+      "containers",
+      "incident",
+      "logs",
+      "network",
+      "overview",
+      "performance",
+      "processes",
+      "services",
+      "storage"
+    ]
+  },
+  "workbuddy": {
+    "count": 12,
+    "full_tools_bytes": 4865,
+    "name_description_input_bytes": 3085,
+    "names": [
+      "changes",
+      "config_compare",
+      "containers",
+      "incident",
+      "logs",
+      "network",
+      "overview",
+      "performance",
+      "processes",
+      "services",
+      "storage",
+      "workbuddy_replay"
+    ]
+  },
+  "codex": {
+    "count": 12,
+    "full_tools_bytes": 4838,
+    "name_description_input_bytes": 3057,
+    "names": [
+      "changes",
+      "config_compare",
+      "containers",
+      "diagnostic_replay",
+      "incident",
+      "logs",
+      "network",
+      "overview",
+      "performance",
+      "processes",
+      "services",
+      "storage"
+    ]
+  },
+  "deepseek": {
+    "count": 12,
+    "full_tools_bytes": 4838,
+    "name_description_input_bytes": 3057,
+    "names": [
+      "changes",
+      "config_compare",
+      "containers",
+      "diagnostic_replay",
+      "incident",
+      "logs",
+      "network",
+      "overview",
+      "performance",
+      "processes",
+      "services",
+      "storage"
+    ]
+  }
+}

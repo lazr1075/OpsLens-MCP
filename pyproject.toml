@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opslens-mcp"
-version = "0.5.0"
-description = "Batched read-only Linux diagnostics over SSH for MCP clients"
+version = "0.6.0"
+description = "Batched read-only Linux and switch diagnostics over SSH for MCP clients"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -15,7 +15,7 @@ dependencies = ["mcp>=1.20,<2", "asyncssh>=2.21,<3"]
 opslens = "opslens_mcp.__main__:main"
 
 [tool.setuptools]
-packages = ["opslens_mcp"]
+packages = ["opslens_mcp", "opslens_mcp.switches"]
 
 [tool.setuptools.package-data]
 opslens_mcp = ["console.html", "console.css", "console.js"]
